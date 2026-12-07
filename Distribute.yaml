@@ -1,0 +1,53 @@
+# The profiles of sdbundler, which makes UUIDBar's distributables, with Scripts/Distribute.py or with:
+#
+#     sdbundler -p Mac -o Distributables      # on macOS
+#     sdbundler -p Windows -o Distributables  # on Windows
+#     sdbundler -p Linux -o Distributables    # on Linux
+#
+# Base is virtual: it has no format, and only gives the others what they share.
+
+Base:
+  AppID: org.swiftduet.uuidbar
+  Name: UUIDBar
+  Version: 1.0.0
+  Copyright: © 2026 Rui Nelson Carneiro
+  # A PNG of 1024 by 1024 pixels, from which each format makes its icon.
+  Icon: Artwork/Icon/Icon.png
+
+"Mac: Base":
+  MacOSAppBundle:
+    Category: public.app-category.developer-tools
+    InfoPlist:
+      # A status item without a Dock icon, from the moment it starts.
+      LSUIElement: true
+
+"Windows: Base":
+  WindowsExeFolder:
+    Packaging: copy
+
+# Swift's runtime linked into the executable, and into UUIDModel, a dynamic library, which gets a copy of its own.
+"WindowsStatic: Windows":
+  WindowsExeFolder:
+    Packaging: static
+
+# The folder of Packaging: copy packed into one executable with wrappe, which unpacks it into the user's local
+# application data.
+"WindowsWrappe: Windows":
+  WindowsExeFolder:
+    Packaging: wrappe
+
+"Linux: Base":
+  LinuxElfFolder:
+    Packaging: copy
+    Categories: [Utility]
+
+# Swift's libraries linked into the executable, instead of copied beside it. UUIDModel, a dynamic library, gets a copy
+# of Swift's runtime of its own.
+"LinuxStatic: Linux":
+  LinuxElfFolder:
+    Packaging: static
+
+# The folder of Packaging: copy packed into one executable with wrappe, which unpacks it into ~/.local/share.
+"LinuxWrappe: Linux":
+  LinuxElfFolder:
+    Packaging: wrappe

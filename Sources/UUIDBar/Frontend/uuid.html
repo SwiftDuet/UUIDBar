@@ -1,0 +1,49 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <!-- Fósforo VFD, the design system: its tokens, components and their styles. -->
+  <link rel="stylesheet" href="vfd/fonts/fonts.css">
+  <link rel="stylesheet" href="vfd/tokens.css">
+  <link rel="stylesheet" href="vfd/bundle.css">
+  <style>
+    html, body { margin: 0; height: 100%; }
+    /* The popover is the bezel: the glass with the dot matrix, and the key below it. */
+    body.vfd-fascia {
+      box-sizing: border-box;
+      border-radius: 0;
+      padding: var(--space-4);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-4);
+      -webkit-user-select: none;
+      user-select: none;
+      cursor: default;
+    }
+    .glass {
+      background: var(--glass-000);
+      border-radius: var(--radius-glass);
+      box-shadow: var(--glass-inset);
+      padding: var(--space-4) var(--space-6);
+    }
+    vfd-dots { display: block; }
+    /* Rectangular keys, the exception for the main actions, wide enough for the longer legend. */
+    #generate .vfd-key-cap, #copy .vfd-key-cap { width: 104px; }
+    /* A blue LED, which Fósforo VFD doesn't have: the green, amber and red ones' rules, with a blue of its own. */
+    vfd-key[led="blue"] .vfd-led { --led-on: #4da3ff; --led-glow: rgba(77, 163, 255, 0.6); }
+    vfd-key[lens="blue"] .vfd-led { --led-dim: #0c1a2e; }
+  </style>
+  <script src="vfd/bundle.js"></script>
+</head>
+<body class="vfd-fascia">
+  <div class="glass">
+    <vfd-dots id="uuid" cols="18" rows="2" pitch="3" dot="round" ink="red" text="&#10;"></vfd-dots>
+  </div>
+  <div class="vfd-keys">
+    <vfd-key id="generate" shape="rect" label-pos="inside" label="Generate" led="off" led-pos="left"></vfd-key>
+    <vfd-key id="copy" shape="rect" label-pos="inside" label="Copy" led="off" led-pos="right" lens="blue"></vfd-key>
+  </div>
+  <script type="module" src="uuid.js"></script>
+</body>
+</html>
