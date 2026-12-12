@@ -11,7 +11,8 @@ let package = Package(
         .package(path: "UUIDModel"),
     ],
     targets: [
-        // The application's identity, which sdbundler writes into AppIdentity.swift as Distribute.yaml's profile says.
+        // The application's identity, which sd-cli bundle writes into AppIdentity.swift as Distribute.yaml's profile
+        // says.
         .target(name: "SDBundlerMailbox"),
         .executableTarget(
             name: "UUIDBar",
@@ -20,8 +21,8 @@ let package = Package(
                 .product(name: "UUIDModel", package: "UUIDModel"),
                 .product(name: "SwiftDuet", package: "SwiftDuet"),
             ],
-            // The page of the popover, and its module, which `sdgen` generates; and the icon in Windows's notification
-            // area.
+            // The page of the popover, and its module, which `sd-cli generate` generates; and the icon in Windows's
+            // notification area.
             resources: [.copy("Frontend"), .copy("Icons")],
             swiftSettings: [
                 .enableUpcomingFeature("ApproachableConcurrency"),

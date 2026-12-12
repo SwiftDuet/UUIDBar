@@ -9,8 +9,8 @@ public protocol UUIDGeneratorDelegate: AnyObject {
 
 /// The model: the current UUID, which a new one replaces.
 ///
-/// It's in a dynamic library of its own, `UUIDModel`, so that the sample shows how `sdbundler` puts the libraries an
-/// executable links into the application bundle.
+/// It's in a dynamic library of its own, `UUIDModel`, so that the sample shows how `sd-cli bundle` puts the libraries
+/// an executable links into the application bundle.
 @MainActor
 public final class UUIDGenerator {
     /// The current UUID.
