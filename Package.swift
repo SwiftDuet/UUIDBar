@@ -6,7 +6,7 @@ let package = Package(
     name: "UUIDBar",
     platforms: [.macOS(.v14)],
     dependencies: [
-        .package(url: "https://github.com/SwiftDuet/SwiftDuet.git", branch: "main"),
+        .package(url: "https://github.com/SwiftDuet/SwiftDuet.git", from: "1.0.0"),
         // The model, a dynamic library.
         .package(path: "UUIDModel"),
     ],
