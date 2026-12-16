@@ -8,7 +8,7 @@ from pathlib import Path
 root = Path(__file__).resolve().parent.parent
 
 for command in (
-    ["sd-cli", "generate", "Sources/UUIDBar", "-e", "js"],
+    ["swift", "run", "sd-cli", "generate", "Sources/UUIDBar", "-e", "js"],
     ["swift", "run", "UUIDBar"],
 ):
     if subprocess.run(command, cwd=root).returncode != 0:
