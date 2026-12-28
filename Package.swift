@@ -6,7 +6,7 @@ let package = Package(
     name: "UUIDBar",
     platforms: [.macOS(.v14)],
     dependencies: [
-        .package(url: "https://github.com/SwiftDuet/SwiftDuet.git", from: "1.0.0"),
+        .package(url: "https://github.com/SwiftDuet/SwiftDuet.git", from: "1.7.0"),
         // The model, a dynamic library.
         .package(path: "UUIDModel"),
     ],
@@ -32,11 +32,14 @@ let package = Package(
             name: "UUIDBarTests",
             dependencies: [
                 "UUIDBar",
+                .product(name: "SwiftDuetTesting", package: "SwiftDuet"),
                 .product(name: "UUIDModel", package: "UUIDModel"),
             ],
             swiftSettings: [
                 .enableUpcomingFeature("ApproachableConcurrency"),
-            ]
+            ],
+            // Generates the members of TestPage for the application's window.
+            plugins: [.plugin(name: "SwiftDuetTestPagePlugin", package: "SwiftDuet")]
         ),
     ]
 )

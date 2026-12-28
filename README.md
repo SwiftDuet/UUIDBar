@@ -16,7 +16,7 @@ Sources/UUIDBar/                 the application
 Sources/UUIDBar/Frontend/        the page of the popover, which the application uses by bundle, and its generated module
 Sources/UUIDBar/Icons/           the icons of the status item, which the application loads at run time
 Sources/SDBundlerMailbox/        receives the identity that sd-cli bundle writes in AppIdentity.swift
-Tests/UUIDBarTests/
+Tests/UUIDBarTests/              tests of the model, and of the popover's window with TestPage, without a screen
 UUIDModel/                       the model, a dynamic library in a package of its own
 Scripts/                         see Scripts/README.md
 ```
