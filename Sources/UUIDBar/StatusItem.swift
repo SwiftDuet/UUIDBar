@@ -43,9 +43,9 @@ final class UUIDStatusItem: StatusItem, UUIDGeneratorDelegate {
             MenuItem("&New UUID", shortcut: "n") { self.generator.generate() }
             MenuItem("New UUID and &Copy", shortcut: KeyboardShortcut("c", modifiers: [.command, .shift])) {
                 self.generator.generate()
-                self.copy()
+                self.panel.copy()
             }
-            MenuItem("&Copy UUID", shortcut: "c") { self.copy() }
+            MenuItem("&Copy UUID", shortcut: "c") { self.panel.copy() }
             MenuItem.separator
             MenuItem.quit
         }
@@ -54,10 +54,5 @@ final class UUIDStatusItem: StatusItem, UUIDGeneratorDelegate {
     func generatorDidChange(_ generator: UUIDGenerator) {
         panel.uuid = generator.text
         update()
-    }
-
-    /// Copies the current UUID to the clipboard.
-    func copy() {
-        Clipboard.shared.setText(generator.text)
     }
 }

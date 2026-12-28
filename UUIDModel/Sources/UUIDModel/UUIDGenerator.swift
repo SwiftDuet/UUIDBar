@@ -17,7 +17,7 @@ public final class UUIDGenerator {
     public private(set) var uuid = UUID()
 
     /// Told of each new UUID.
-    public weak var delegate: UUIDGeneratorDelegate?
+    public weak var delegate: (any UUIDGeneratorDelegate)?
 
     /// The current UUID as text, in uppercase, as `UUID` writes it.
     public var text: String {
@@ -25,8 +25,7 @@ public final class UUIDGenerator {
     }
 
     /// Creates a generator with a new UUID.
-    public init() {
-    }
+    public init() {}
 
     /// Replaces the UUID with a new one.
     public func generate() {
