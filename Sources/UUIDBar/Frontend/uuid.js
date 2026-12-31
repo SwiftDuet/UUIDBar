@@ -8,13 +8,13 @@ function lines(uuid) {
 // The design system's confirmation half-period: two blinks of it say that something finished.
 const halfPeriod = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--timing-confirm")) || 120
 
-// Lights a key's LED in a colour a number of times, each for two half-periods, or one when it blinks again.
-function blink(key, colour, times = 1) {
+// Lights a key's LED in a color a number of times, each for two half-periods, or one when it blinks again.
+function blink(key, color, times = 1) {
   clearTimeout(key.blinkTimer)
   const lit = times === 1 ? 2 * halfPeriod : halfPeriod
   let left = times
   const step = () => {
-    key.setAttribute("led", colour)
+    key.setAttribute("led", color)
     key.blinkTimer = setTimeout(() => {
       key.setAttribute("led", "off")
       left -= 1

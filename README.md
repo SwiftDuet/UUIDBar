@@ -21,4 +21,4 @@ UUIDModel/                       the model, a dynamic library in a package of it
 Scripts/                         see Scripts/README.md
 ```
 
-The organisation follows SwiftDuet's [model project organisation](https://github.com/SwiftDuet/CreateAppAssistant/blob/main/Documentation/ModelProjectOrganization.md).
+The organization follows SwiftDuet's [model project organization](https://github.com/SwiftDuet/CreateAppAssistant/blob/main/Documentation/ModelProjectOrganization.md).
